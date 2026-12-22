@@ -1,31 +1,27 @@
-# Grid-Gent Demo (v4) – Uploadable Grid Models
+# Grid-Gent
 
-Agentic-style assistant for city distribution grid scenarios with:
+**How would a new load or rooftop solar change conditions on a distribution feeder?** Grid-Gent turns plain-language questions into scenarios for a simplified feeder model.
 
-- Unknown/smalltalk handling (no fake scenarios for 'hi', 'why', etc.).
-- Conceptual explanation mode when no feeder/MW is given.
-- Scenario mode (simulation / hosting_capacity) for actual what-if questions.
-- **New:** Upload your own grid model (JSON or CSV) and the demo will use it.
+[Open the demo](https://huggingface.co/spaces/jamesafful/grid-gent) · [Feeder definitions](config/feeders.json) · [Scenario logic](gridgent/core/orchestrator.py)
 
+## Run locally
 
-![Grid-Gent UI](app/web/Grid-Gent-1.png)
+From the repository root, start the Python server and open [localhost:8000](http://localhost:8000).
 
-👉 **Live demo on Hugging Face Spaces:**  
-https://huggingface.co/spaces/jamesafful/grid-gent
-
-
-## Running
-
-```bash
+```sh
 python main.py
 ```
 
-Then open http://localhost:8000.
+| Try this prompt | What to compare |
+| --- | --- |
+| Simulate adding 3 MW of load on feeder F1. | Change 3 MW to 1 MW and compare the reported loading. |
+| What happens on feeder F2 if we add 5 MW of rooftop PV? | Hold the feeder fixed and vary the solar capacity. |
 
-On the right side of the UI you can upload a `.json` or `.csv` file with feeder definitions.
-The server will replace the built-in demo feeders with your uploaded ones (still using a simplified
-calculation, not a full AC power flow).
+![Grid-Gent interface with scenario input and feeder controls](app/web/Grid-Gent-1.png)
 
+Use the upload panel to replace the demo feeders with JSON or CSV definitions. Use synthetic or public data for shared demos.
+
+**Model limits.** This is an early screening tool. The [simplified calculations](gridgent/tools/grid_stub.py) cannot establish interconnection feasibility or replace an AC power-flow study.
 
 ## Background: Why Lightweight Grid Scenario Screening Tools Matter
 
